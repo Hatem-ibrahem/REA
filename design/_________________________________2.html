@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary": "#755b00", "surface-variant": "#d3e4fe", "on-surface-variant": "#42474e", "outline-variant": "#c2c7ce", "error-container": "#ffdad6", "surface-bright": "#f8f9ff", "on-secondary-fixed": "#002020", "inverse-on-surface": "#eaf1ff", "primary-fixed": "#cee5ff", "on-tertiary-fixed": "#241a00", "on-primary": "#ffffff", "on-error": "#ffffff", "on-error-container": "#93000a", "on-primary-fixed-variant": "#1f4a6c", "surface-container-low": "#eff4ff", "surface-tint": "#396285", "surface-container-lowest": "#ffffff", "on-background": "#0b1c30", "secondary-container": "#94f2f2", "inverse-primary": "#a3cbf2", "secondary-fixed": "#94f2f2", "on-tertiary-fixed-variant": "#584400", "on-secondary-fixed-variant": "#004f50", "on-tertiary-container": "#4f3d00", "on-tertiary": "#ffffff", "primary": "#00263f", "surface-container-highest": "#d3e4fe", "secondary-fixed-dim": "#78d6d5", "primary-container": "#0b3c5d", "on-secondary": "#ffffff", "error": "#ba1a1a", "primary-fixed-dim": "#a3cbf2", "on-surface": "#0b1c30", "surface-container": "#e5eeff", "tertiary-fixed": "#ffe08e", "outline": "#72777e", "tertiary-container": "#cea72c", "surface": "#f8f9ff", "on-primary-container": "#7fa7cd", "surface-dim": "#cbdbf5", "tertiary-fixed-dim": "#ecc246", "secondary": "#006a6a", "background": "#f8f9ff", "surface-container-high": "#dce9ff", "on-secondary-container": "#007070", "inverse-surface": "#213145", "on-primary-fixed": "#001d32" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "margin-mobile": "1rem", "gutter-mobile": "0.75rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin": "2rem", "gutter": "1.5rem", "space-sm": "0.5rem", "space-xl": "2.5rem" }, "fontFamily": { "headline-xl-mobile": ["IBM Plex Sans"], "label-numeric": ["JetBrains Mono"], "headline-sm": ["IBM Plex Sans"], "label-badge": ["IBM Plex Sans"], "body-sm": ["IBM Plex Sans"], "headline-lg": ["IBM Plex Sans"], "body-lg": ["IBM Plex Sans"], "headline-lg-mobile": ["IBM Plex Sans"], "headline-xl": ["IBM Plex Sans"], "body-md": ["IBM Plex Sans"], "title-md": ["IBM Plex Sans"], "headline-md": ["IBM Plex Sans"] }, "fontSize": { "headline-xl-mobile": ["30px", { "lineHeight": "40px", "fontWeight": "700" }], "label-numeric": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-badge": ["11px", { "lineHeight": "16px", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "42px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "headline-xl": ["40px", { "lineHeight": "52px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "500" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed right-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="p-space-md border-b border-surface-container flex flex-col gap-space-xs"><div class="flex items-center gap-space-sm"><img alt="Aqari Intelligence Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUC3_12JJIbo_xiKx-bnHFn2kKhTt2CJqEZzxyBvE7z3wbo1JZj6hnrlg3OWffNjMz53wD3G0RbjHRGb4KW2iWuysy9k4xFmPcOREofRzHMnVFXYWkyfdfNbACZpbBJUwngyuBOzmqBosC_0WhLuAvWwiY8PlxpJugj3wxbV-j6mZ017Vp0akudxTOrtIzXk-N2f5HEfvaRoWcX-gP7tfVq8EyjU3OZ-Beq7YNvck"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">عقاري Intelligence</span><span class="font-body-sm text-body-sm text-on-surface-variant">منظومة الذكاء التقييمي السيادية</span></div></div><div class="mt-space-xs inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-badge text-label-badge w-fit"><span class="material-symbols-outlined text-[13px] text-tertiary">verified_user</span><span>الهيئة العامة للرقابة المالية - قرار 191</span></div></div><nav class="flex flex-col gap-1 p-space-sm overflow-y-auto max-h-[calc(100vh-190px)]" data-active-classes="bg-primary text-on-primary font-title-md font-semibold shadow-sm"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>لوحة التحكم</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="new-valuation" href="#"><span class="material-symbols-outlined text-[20px]">add_business</span><span>تقييم جديد</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="valuation-history" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>سجل التقييمات</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="comparables" href="#"><span class="material-symbols-outlined text-[20px]">difference</span><span>العقارات المماثلة</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="interactive-map" href="#"><span class="material-symbols-outlined text-[20px]">map</span><span>الخريطة التفاعلية</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="market-trends" href="#"><span class="material-symbols-outlined text-[20px]">trending_up</span><span>تحليلات السوق</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="installment-to-pv" href="#"><span class="material-symbols-outlined text-[20px]">calculate</span><span>محوّل التقسيط</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="committee-review" href="#"><span class="material-symbols-outlined text-[20px]">approval_delegation</span><span>مراجعة اللجنة</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="data-sources" href="#"><span class="material-symbols-outlined text-[20px]">database</span><span>مصادر البيانات</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="reports" href="#"><span class="material-symbols-outlined text-[20px]">summarize</span><span>التقارير</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="apis" href="#"><span class="material-symbols-outlined text-[20px]">integration_instructions</span><span>التكامل وواجهات API</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all font-body-md text-body-md" data-path="settings-admin" href="#"><span class="material-symbols-outlined text-[20px]">admin_panel_settings</span><span>الإعدادات والإدارة</span></a></nav></div><div class="p-space-md border-t border-surface-container bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-2"><span class="inline-block w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span><span class="font-body-sm text-body-sm text-on-surface-variant">محدث حتى اليوم</span></div><span class="font-label-numeric text-label-numeric text-primary font-semibold">LIVE FEED</span></div></aside><div class="pr-72"><header class="fixed top-0 right-72 left-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-lg flex items-center justify-between border-b border-surface-container"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span><input class="w-full h-10 pr-10 pl-4 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="بحث عن عقار، رقم تقييم (مثال: VAL-2026-0842) أو الحوض الجغرافي..." type="search"/></div><div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-badge text-label-badge whitespace-nowrap"><span class="material-symbols-outlined text-[14px] text-secondary">sync</span><span>تحديث المؤشرات: منذ 18 دقيقة</span></div></div><div class="flex items-center gap-space-md"><div class="hidden 2xl:flex flex-col text-left"><span class="font-body-sm text-body-sm font-semibold text-primary">جمهورية مصر العربية</span><span class="font-label-badge text-label-badge text-on-surface-variant">نظام دعم القرار التقييمي</span></div><div class="h-8 w-px bg-surface-container hidden 2xl:block"></div><button aria-label="التنبيهات والإشعارات" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 left-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-error text-on-error font-label-badge text-[10px] font-bold">3</span></button><div class="flex items-center gap-3 pr-2 border-r border-surface-container"><div class="flex flex-col text-left items-end"><span class="font-title-md text-[14px] font-semibold text-on-surface leading-tight">م. طارق عبد الرحمن</span><span class="font-label-badge text-label-badge text-secondary font-medium">محلل تقييم عقاري معتمد</span></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtugug4k3SLh6yE4r0B7_Ntu8lBEQtI_wbspLbSpa6G4ZM27Ft6lz3UL0epoYaOZ_5g26BZvq78R0c4PYdnUqdJd69JeKAiYgMLxCa1lCOeAoNZ9fAailbGXquDed00Hy2JfqOt3K2WJD7Gj0ymPp_22igWzkMxoWd_qneTf_i-wMzanuoQvn2fVxNqv6ZXCXvoyyCw6E1h-82EGU_FzEHXCOo34pXAKyDoDBD4F0"/></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Statutory Regulatory Compliance Banner -->
+<div class="w-full bg-surface-container-lowest border-r-4 border-tertiary-container shadow-sm px-space-md py-space-sm mb-space-md flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary-container text-[24px]" style="font-variation-settings: 'FILL' 1;">gavel</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[15px] font-bold text-primary">تقدير استرشادي ذكي للاتجاهات السوقية والقطاعية – قرار الهيئة العامة للرقابة المالية رقم 191 لسنة 2026</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">البيانات خاضعة لقواعد تدقيق معايير التقييم العقاري المصرية والمطابقة الدورية مع السجل العقاري والسوق الفعلي.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-primary font-label-badge text-label-badge font-semibold">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified</span>
+        معتمد للاستخدام المؤسسي
+      </span>
+<a class="font-body-sm text-body-sm font-semibold text-secondary hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span>الدليل الوطني للمعايير</span>
+<span class="material-symbols-outlined text-[16px]">launch</span>
+</a>
+</div>
+</div>
+<div class="px-margin flex flex-col gap-space-lg pb-space-xl">
+<!-- Header & Breadcrumbs Section -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">لوحة التحكم</a>
+<span class="material-symbols-outlined text-[14px]">chevron_left</span>
+<span class="text-primary font-semibold">تحليلات السوق ومؤشرات الأسعار</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight">تحليلات السوق والاتجاهات السعرية القطاعية</h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          رصد حركة الأسعار، العوائد الاستثمارية، وأحجام العرض والطلب لنطاقات محافظة سوهاج الاستراتيجية (تحديث لحظي تفاعلي – مارس 2026).
+        </p>
+</div>
+<!-- Action Toolbar -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="h-11 px-space-md rounded-lg bg-surface-container-lowest text-primary hover:bg-surface-container transition-all flex items-center gap-2 shadow-sm font-body-md font-semibold border-0">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>مقارنة متعددة النطاقات</span>
+</button>
+<div class="relative group">
+<button class="h-11 px-space-md rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-all flex items-center gap-2 shadow-sm font-body-md font-semibold border-0">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>تصدير تقرير السوق الشامل</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Filters & Segment Selectors Deck -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-md pb-space-sm border-b border-surface-container">
+<!-- Sector Tabs -->
+<div class="flex flex-wrap items-center gap-1.5 p-1 bg-surface-container-low rounded-lg">
+<button class="px-4 py-1.5 rounded-lg bg-primary text-on-primary font-body-md font-semibold shadow-sm transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px]">apartment</span>
+<span>سكني</span>
+</button>
+<button class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-body-md font-medium transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px]">storefront</span>
+<span>تجاري</span>
+</button>
+<button class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-body-md font-medium transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px]">business</span>
+<span>إداري</span>
+</button>
+<button class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-body-md font-medium transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px]">factory</span>
+<span>صناعي ولوجستي</span>
+</button>
+<button class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-body-md font-medium transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px]">hotel</span>
+<span>فندقي</span>
+</button>
+<button class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-body-md font-medium transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px]">landscape</span>
+<span>أراضي ومخططات</span>
+</button>
+</div>
+<!-- Time Horizon Selector -->
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-lg">
+<button class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-badge text-label-badge transition-all">3 أشهر</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-badge text-label-badge transition-all">6 أشهر</button>
+<button class="px-3 py-1 rounded bg-secondary text-on-secondary font-label-badge text-label-badge font-bold shadow-xs">12 شهراً</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-badge text-label-badge transition-all">24 شهراً</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-badge text-label-badge transition-all">5 سنوات</button>
+</div>
+</div>
+<!-- Scope Filters Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-sm items-center">
+<!-- Region Dropdown -->
+<div class="flex flex-col gap-1">
+<label class="font-body-sm text-[12px] font-semibold text-on-surface-variant">المحافظة والنطاق الجغرافي</label>
+<div class="h-10 px-3 rounded-lg bg-surface-container-low flex items-center justify-between text-primary font-body-sm font-semibold">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">location_on</span>
+<span>محافظة سوهاج (جميع المراكز النشطة)</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline">arrow_drop_down</span>
+</div>
+</div>
+<!-- Sub-district filter pills preview -->
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="font-body-sm text-[12px] font-semibold text-on-surface-variant">الأحواض والمناطق المشمولة بالتحليل</label>
+<div class="h-10 px-2 rounded-lg bg-surface-container-low flex items-center gap-1.5 overflow-x-auto">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-lowest text-primary font-label-badge text-label-badge font-medium shadow-xs">
+<span>حي شرق سوهاج</span>
+<span class="material-symbols-outlined text-[13px] text-outline hover:text-error cursor-pointer">close</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-lowest text-primary font-label-badge text-label-badge font-medium shadow-xs">
+<span>مدينة ناصر</span>
+<span class="material-symbols-outlined text-[13px] text-outline hover:text-error cursor-pointer">close</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-lowest text-primary font-label-badge text-label-badge font-medium shadow-xs">
+<span>حي الكوثر</span>
+<span class="material-symbols-outlined text-[13px] text-outline hover:text-error cursor-pointer">close</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-lowest text-primary font-label-badge text-label-badge font-medium shadow-xs">
+<span>مركز طهطا</span>
+<span class="material-symbols-outlined text-[13px] text-outline hover:text-error cursor-pointer">close</span>
+</span>
+</div>
+</div>
+<!-- Filter Trigger -->
+<div class="flex items-end justify-end h-full">
+<div class="w-full flex items-center justify-between px-3 h-10 rounded-lg bg-surface-container text-on-surface-variant font-body-sm">
+<span class="flex items-center gap-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span>تحديث العينات: 3,420 صفقة موثقة</span>
+</span>
+<span class="font-label-numeric text-[12px] font-semibold text-primary">LIVE</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sovereign KPI Macro Bar -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- KPI 1: YoY Growth -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">مؤشر النمو السنوي العام (YoY)</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">trending_up</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-label-numeric text-[32px] font-bold text-primary leading-none">+11.8%</span>
+<span class="font-label-badge text-label-badge text-secondary font-bold flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+            +1.9% MoM
+          </span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[12px]">
+<span>المتوسط المرجح للأسعار</span>
+<span class="font-label-numeric font-medium text-primary">14,350 ج.م/م²</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 72%;"></div>
+</div>
+</div>
+<!-- KPI 2: Gross Rental Yield -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">متوسط العائد الإيجاري الإجمالي</span>
+<span class="material-symbols-outlined text-[20px] text-tertiary">percent</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-label-numeric text-[32px] font-bold text-primary leading-none">6.8%</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant font-normal">النطاق: 5.2% - 8.4%</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[12px]">
+<span>أعلى وتيرة: التجاري (مدينة ناصر)</span>
+<span class="font-label-numeric font-medium text-tertiary">8.4%</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 64%;"></div>
+</div>
+</div>
+<!-- KPI 3: Days on Market -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">متوسط فترة دوران العقار (DOM)</span>
+<span class="material-symbols-outlined text-[20px] text-primary-container">timelapse</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-label-numeric text-[32px] font-bold text-primary leading-none">48</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">يوماً</span>
+<span class="font-label-badge text-label-badge text-secondary font-bold mr-auto">تسارع 14%</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[12px]">
+<span>مقارنة بالربع المنصرم</span>
+<span class="font-label-numeric font-medium text-primary">56 يوماً</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 58%;"></div>
+</div>
+</div>
+<!-- KPI 4: Transaction Volume -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">حجم الصفقات المسجلة (Q1-2026)</span>
+<span class="material-symbols-outlined text-[20px] text-primary">real_estate_agent</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-label-numeric text-[32px] font-bold text-primary leading-none">384</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">عقد موثق</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[12px]">
+<span>القيمة الرأسمالية الإجمالية</span>
+<span class="font-label-numeric font-semibold text-primary">540,820,000 ج.م</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+<!-- KPI 5: Market Reliability & Sentiment -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">مؤشر موثوقية واستقرار السوق</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">verified_user</span>
+</div>
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-label-numeric text-[32px] font-bold text-secondary leading-none">88%</span>
+<span class="font-label-badge text-label-badge px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold">ثقة مؤكدة</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-[12px]">
+<span>نمط التداول السائد</span>
+<span class="font-body-sm font-semibold text-primary">صعودي مستقر</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 88%;"></div>
+</div>
+</div>
+</div>
+<!-- Main Analytical Visualizations (2-Column Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Card A: Multi-Zone Price Trend & Algorithmic Forecast (8 Cols) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">show_chart</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">منحنى تطور متوسط سعر المتر المربع وتوقعات النمو</h2>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">مقارنة الاتجاه الزمني (12 شهراً ماضية + نطاق التنبؤ الخوارزمي للأشهر الثلاثة القادمة)</span>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap items-center gap-3">
+<span class="flex items-center gap-1.5 font-label-badge text-label-badge text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+              مدينة ناصر (18,500 ج.م)
+            </span>
+<span class="flex items-center gap-1.5 font-label-badge text-label-badge text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              طهطا (14,900 ج.م)
+            </span>
+<span class="flex items-center gap-1.5 font-label-badge text-label-badge text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container"></span>
+              حي شرق (13,850 ج.م)
+            </span>
+<span class="flex items-center gap-1.5 font-label-badge text-label-badge text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+              الكوثر (11,200 ج.م)
+            </span>
+</div>
+</div>
+<!-- Inline SVG Multi-Line Chart with Forecast Zone -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md relative overflow-hidden">
+<div class="w-full h-72">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 760 260">
+<defs>
+<lineargradient id="forecastFill" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0b3c5d" stop-opacity="0.12"></stop>
+<stop offset="100%" stop-color="#0b3c5d" stop-opacity="0.01"></stop>
+</lineargradient>
+<lineargradient id="tealGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#006a6a" stop-opacity="0.15"></stop>
+<stop offset="100%" stop-color="#006a6a" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Grid Lines -->
+<line stroke="#dce9ff" stroke-dasharray="3,3" stroke-width="1" x1="40" x2="740" y1="20" y2="20"></line>
+<line stroke="#dce9ff" stroke-dasharray="3,3" stroke-width="1" x1="40" x2="740" y1="75" y2="75"></line>
+<line stroke="#dce9ff" stroke-dasharray="3,3" stroke-width="1" x1="40" x2="740" y1="130" y2="130"></line>
+<line stroke="#dce9ff" stroke-dasharray="3,3" stroke-width="1" x1="40" x2="740" y1="185" y2="185"></line>
+<line stroke="#cbdbf5" stroke-width="1.5" x1="40" x2="740" y1="240" y2="240"></line>
+<!-- Price labels Y-Axis -->
+<text class="fill-outline text-[11px] font-mono" text-anchor="end" x="35" y="24">20,000</text>
+<text class="fill-outline text-[11px] font-mono" text-anchor="end" x="35" y="79">16,000</text>
+<text class="fill-outline text-[11px] font-mono" text-anchor="end" x="35" y="134">13,000</text>
+<text class="fill-outline text-[11px] font-mono" text-anchor="end" x="35" y="189">10,000</text>
+<text class="fill-outline text-[11px] font-mono" text-anchor="end" x="35" y="244">7,000</text>
+<!-- Forecast Shading Zone (Right 20%) -->
+<rect fill="url(#forecastFill)" height="220" rx="4" width="160" x="580" y="20"></rect>
+<line stroke="#0b3c5d" stroke-dasharray="4,4" stroke-width="1.5" x1="580" x2="580" y1="20" y2="240"></line>
+<text class="fill-primary font-bold text-[10px]" text-anchor="middle" x="660" y="36">نطاق التنبؤ الخوارزمي</text>
+<!-- Line 1: Madinet Nasser (High tier - #0b3c5d) -->
+<path d="M 60,65 Q 160,60 250,55 T 450,42 T 580,32" fill="none" stroke="#0b3c5d" stroke-linecap="round" stroke-width="3"></path>
+<!-- Forecast segment (dashed) -->
+<path d="M 580,32 Q 650,26 730,22" fill="none" stroke="#0b3c5d" stroke-dasharray="4,3" stroke-width="2.5"></path>
+<!-- Line 2: Tahta (Fast growing - #006a6a) -->
+<path d="M 60,132 Q 160,126 250,118 T 450,102 T 580,92" fill="none" stroke="#006a6a" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M 580,92 Q 650,84 730,76" fill="none" stroke="#006a6a" stroke-dasharray="4,3" stroke-width="2"></path>
+<!-- Line 3: Hai Sharq (#cea72c) -->
+<path d="M 60,146 Q 160,142 250,136 T 450,124 T 580,112" fill="none" stroke="#cea72c" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M 580,112 Q 650,105 730,98" fill="none" stroke="#cea72c" stroke-dasharray="4,3" stroke-width="2"></path>
+<!-- Line 4: El-Kawthar (#72777e) -->
+<path d="M 60,195 Q 160,192 250,188 T 450,178 T 580,170" fill="none" stroke="#72777e" stroke-linecap="round" stroke-width="2"></path>
+<path d="M 580,170 Q 650,166 730,160" fill="none" stroke="#72777e" stroke-dasharray="4,3" stroke-width="1.8"></path>
+<!-- Interactive Node Highlights -->
+<circle cx="580" cy="32" fill="#0b3c5d" r="5" stroke="#ffffff" stroke-width="2"></circle>
+<circle cx="580" cy="92" fill="#006a6a" r="4.5" stroke="#ffffff" stroke-width="2"></circle>
+<circle cx="580" cy="112" fill="#cea72c" r="4.5" stroke="#ffffff" stroke-width="2"></circle>
+<circle cx="580" cy="170" fill="#72777e" r="4" stroke="#ffffff" stroke-width="2"></circle>
+<!-- Callout Pin on Madinet Nasser Peak -->
+<g transform="translate(520, 6)">
+<rect fill="#0b3c5d" height="22" rx="4" width="90"></rect>
+<text fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle" x="45" y="15">18,500 ج.م/م²</text>
+</g>
+<!-- X-Axis Labels -->
+<text class="fill-on-surface-variant text-[11px]" text-anchor="middle" x="60" y="255">مارس 25</text>
+<text class="fill-on-surface-variant text-[11px]" text-anchor="middle" x="160" y="255">مايو</text>
+<text class="fill-on-surface-variant text-[11px]" text-anchor="middle" x="260" y="255">يوليو</text>
+<text class="fill-on-surface-variant text-[11px]" text-anchor="middle" x="360" y="255">سبتمبر</text>
+<text class="fill-on-surface-variant text-[11px]" text-anchor="middle" x="470" y="255">نوفمبر</text>
+<text class="fill-primary font-bold text-[11px]" text-anchor="middle" x="580" y="255">مارس 26 (الآن)</text>
+<text class="fill-secondary font-medium text-[11px]" text-anchor="middle" x="660" y="255">مايو 26 (توقع)</text>
+<text class="fill-secondary font-medium text-[11px]" text-anchor="middle" x="730" y="255">يونيو 26</text>
+</svg>
+</div>
+<!-- Bottom Micro Explainer -->
+<div class="mt-space-sm pt-space-xs flex flex-wrap items-center justify-between gap-2 border-t border-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">lightbulb</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant">
+<span class="font-semibold text-primary">تفسير استرشادي للجنة:</span> يعزى ارتفاع مدينة ناصر وطهطا إلى اكتمال توسعات محاور كورنيش النيل وارتفاع حركة الشراء بالتمويل البنكي.
+              </p>
+</div>
+<span class="font-label-badge text-label-badge bg-surface-container-highest text-primary px-2.5 py-0.5 rounded-full font-medium">معدل خطأ النموذج (MAPE): 3.2%</span>
+</div>
+</div>
+<!-- Comparative Metrics Mini Table within Card -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-right">
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-body-sm text-[12px] text-on-surface-variant">حي شرق سوهاج</span>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-label-numeric text-[16px] font-bold text-primary">13,850 <span class="text-[10px] font-normal text-on-surface-variant">ج.م</span></span>
+<span class="font-label-badge text-label-badge text-secondary font-bold">+8.4%</span>
+</div>
+<span class="font-body-sm text-[11px] text-outline mt-0.5">صاعد من 12,400 ج.م</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-body-sm text-[12px] text-on-surface-variant">مدينة ناصر (الممتازة)</span>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-label-numeric text-[16px] font-bold text-primary">18,500 <span class="text-[10px] font-normal text-on-surface-variant">ج.م</span></span>
+<span class="font-label-badge text-label-badge text-secondary font-bold">+12.3%</span>
+</div>
+<span class="font-body-sm text-[11px] text-outline mt-0.5">صاعد من 17,200 ج.م</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-body-sm text-[12px] text-on-surface-variant">مركز ومدينة طهطا</span>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-label-numeric text-[16px] font-bold text-primary">14,900 <span class="text-[10px] font-normal text-on-surface-variant">ج.م</span></span>
+<span class="font-label-badge text-label-badge text-secondary font-bold">+13.7%</span>
+</div>
+<span class="font-body-sm text-[11px] text-outline mt-0.5">صاعد من 13,100 ج.م</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-body-sm text-[12px] text-on-surface-variant">حي الكوثر (الامتداد)</span>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-label-numeric text-[16px] font-bold text-primary">11,200 <span class="text-[10px] font-normal text-on-surface-variant">ج.م</span></span>
+<span class="font-label-badge text-label-badge text-secondary font-bold">+6.2%</span>
+</div>
+<span class="font-body-sm text-[11px] text-outline mt-0.5">صاعد من 10,100 ج.م</span>
+</div>
+</div>
+</div>
+<!-- Card B: Yield vs Growth Scatter Matrix (4 Cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col justify-between gap-space-md h-full">
+<div>
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">bubble_chart</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">مصفوفة العائد والنمو الرأسمالي</h2>
+</div>
+<span class="material-symbols-outlined text-outline cursor-pointer text-[18px]">info</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+            تموضع القطاعات العقارية الرئيسية وفقاً للعائد الإيجاري الصافي ومعدل الارتفاع الرأسمالي السنوي.
+          </p>
+<!-- Visual Matrix Map Graphic -->
+<div class="w-full bg-surface-container-low rounded-lg p-3 relative h-60 flex flex-col justify-between overflow-hidden">
+<!-- Quadrant Labels -->
+<div class="flex justify-between items-center text-[10px] font-bold text-outline">
+<span class="bg-surface-container-highest px-1.5 py-0.5 rounded text-primary">عائد مرتفع / نمو مرتفع (المثالي)</span>
+<span>عائد منخفض / نمو مرتفع</span>
+</div>
+<!-- SVG Bubble Matrix Representation -->
+<svg class="absolute inset-0 w-full h-full p-4 overflow-visible" viewbox="0 0 280 200">
+<!-- Center Axis lines -->
+<line stroke="#cbdbf5" stroke-dasharray="2,2" stroke-width="1" x1="140" x2="140" y1="10" y2="190"></line>
+<line stroke="#cbdbf5" stroke-dasharray="2,2" stroke-width="1" x1="20" x2="260" y1="100" y2="100"></line>
+<!-- Commercial Bubble (High Yield, High Growth) -->
+<g transform="translate(70, 50)">
+<circle cx="0" cy="0" fill="#006a6a" fill-opacity="0.18" r="32"></circle>
+<circle cx="0" cy="0" fill="#006a6a" r="24"></circle>
+<text fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" x="0" y="3">تجاري</text>
+<text fill="#ffffff" font-size="9" text-anchor="middle" x="0" y="14">8.2%</text>
+</g>
+<!-- Administrative Bubble -->
+<g transform="translate(100, 95)">
+<circle cx="0" cy="0" fill="#0b3c5d" fill-opacity="0.15" r="26"></circle>
+<circle cx="0" cy="0" fill="#0b3c5d" r="19"></circle>
+<text fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle" x="0" y="2">إداري</text>
+<text fill="#ffffff" font-size="8" text-anchor="middle" x="0" y="12">7.6%</text>
+</g>
+<!-- Industrial / Logistics Bubble (High Yield, Moderate Growth) -->
+<g transform="translate(50, 135)">
+<circle cx="0" cy="0" fill="#cea72c" fill-opacity="0.25" r="28"></circle>
+<circle cx="0" cy="0" fill="#755b00" r="21"></circle>
+<text fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle" x="0" y="2">صناعي</text>
+<text fill="#ffffff" font-size="8" text-anchor="middle" x="0" y="12">9.8%</text>
+</g>
+<!-- Residential Bubble (Moderate Yield, High Capital Preservation) -->
+<g transform="translate(200, 120)">
+<circle cx="0" cy="0" fill="#396285" fill-opacity="0.2" r="30"></circle>
+<circle cx="0" cy="0" fill="#396285" r="22"></circle>
+<text fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle" x="0" y="2">سكني</text>
+<text fill="#ffffff" font-size="8" text-anchor="middle" x="0" y="12">5.4%</text>
+</g>
+</svg>
+<!-- Bottom Quadrant Markers -->
+<div class="flex justify-between items-center text-[10px] font-bold text-outline mt-auto">
+<span>عائد مرتفع / دخل نقدي</span>
+<span>دفاعي / استقرار طويل الأجل</span>
+</div>
+</div>
+<!-- Breakdown List -->
+<div class="mt-space-sm flex flex-col gap-2">
+<div class="p-2 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-body-sm font-semibold text-primary">القطاع التجاري (Retail &amp; Commercial)</span>
+</div>
+<div class="flex items-center gap-2 font-label-numeric text-[12px]">
+<span class="text-secondary font-bold">العائد: 8.2%</span>
+<span class="text-outline">|</span>
+<span class="text-primary font-bold">النمو: +14.2%</span>
+</div>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-body-sm font-semibold text-primary">القطاع الإداري والعيادات</span>
+</div>
+<div class="flex items-center gap-2 font-label-numeric text-[12px]">
+<span class="text-secondary font-bold">العائد: 7.6%</span>
+<span class="text-outline">|</span>
+<span class="text-primary font-bold">النمو: +11.5%</span>
+</div>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="font-body-sm font-semibold text-primary">الصناعي والمستودعات (الكوثر)</span>
+</div>
+<div class="flex items-center gap-2 font-label-numeric text-[12px]">
+<span class="text-secondary font-bold">العائد: 9.8%</span>
+<span class="text-outline">|</span>
+<span class="text-primary font-bold">النمو: +6.1%</span>
+</div>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="font-body-sm font-semibold text-primary">القطاع السكني المعتاد</span>
+</div>
+<div class="flex items-center gap-2 font-label-numeric text-[12px]">
+<span class="text-secondary font-bold">العائد: 5.4%</span>
+<span class="text-outline">|</span>
+<span class="text-primary font-bold">النمو: +8.4%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Strategy Insight Pill -->
+<div class="p-space-sm rounded-lg bg-secondary-container/30 border-0 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-secondary mt-0.5">insights</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[13px] font-bold text-on-secondary-container">توصية المحفظة والفرص التقييمية</span>
+<span class="font-body-sm text-[12px] text-on-surface-variant">التركيز على مجمعات التجزئة بحي شرق ووحدات الكوثر اللوجستية يحقق أعلى تدفقات نقدية معدلة بالمخاطر.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Multi-Zone Comparison Module (Side-by-Side Detailed Cards) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[22px] text-primary">difference</span>
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">مقارنة تفصيلية متقدمة بين النطاقات الجغرافية الرائدة</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">تحليل معمق للأحواض الأكثر تأثيراً في سيولة السوق التقييمي لمحافظة سوهاج</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary font-body-sm font-semibold transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>إضافة نطاق للمقارنة</span>
+</button>
+</div>
+</div>
+<!-- Side-by-Side Comparison Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Zone 1: Madinet Nasser -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between gap-space-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 left-0 h-1.5 bg-primary-container"></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-[17px] font-bold text-primary">مدينة ناصر – سوهاج</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label-badge text-label-badge font-bold">النطاق الأعلى سعراً</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">الواجهة النيلية والمركز الإداري للمحافظة</span>
+</div>
+<div class="space-y-2.5 my-2">
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">متوسط سعر المتر المربع:</span>
+<span class="font-label-numeric text-[16px] font-bold text-primary">18,500 ج.م</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">معدل النمو السنوي (YoY):</span>
+<span class="font-label-numeric text-[14px] font-bold text-secondary">+12.3%</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">معدل التغير الشهري (MoM):</span>
+<span class="font-label-numeric text-[14px] font-bold text-secondary">+1.1%</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">متوسط الإيجار الشهري (شقة 140م²):</span>
+<span class="font-label-numeric text-[14px] font-semibold text-primary">8,900 ج.م</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">المعروض النشط بالمنصات:</span>
+<span class="font-label-numeric text-[14px] font-semibold text-primary">86 وحدة</span>
+</div>
+<div class="flex items-center justify-between py-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">تصنيف السيولة وسرعة التنفيذ:</span>
+<span class="font-label-badge text-label-badge font-bold px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">فائق السرعة (32 يوماً)</span>
+</div>
+</div>
+<div class="pt-2 border-t border-surface-container flex items-center justify-between">
+<span class="font-body-sm text-[12px] text-outline">حجم الصفقات: 114 عقد</span>
+<button class="font-body-sm text-body-sm font-semibold text-secondary hover:text-primary flex items-center gap-1 transition-colors">
+<span>تقرير الحوض</span>
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+</button>
+</div>
+</div>
+<!-- Zone 2: Hai Sharq Sohag -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between gap-space-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 left-0 h-1.5 bg-secondary"></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-[17px] font-bold text-primary">حي شرق سوهاج</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-primary font-label-badge text-label-badge font-bold">الأكثر طلباً وتوازناً</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">النطاق السكني والخدمي الأكبر كثافة</span>
+</div>
+<div class="space-y-2.5 my-2">
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">متوسط سعر المتر المربع:</span>
+<span class="font-label-numeric text-[16px] font-bold text-primary">13,850 ج.م</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">معدل النمو السنوي (YoY):</span>
+<span class="font-label-numeric text-[14px] font-bold text-secondary">+8.4%</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">معدل التغير الشهري (MoM):</span>
+<span class="font-label-numeric text-[14px] font-bold text-secondary">+0.6%</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">متوسط الإيجار الشهري (شقة 140م²):</span>
+<span class="font-label-numeric text-[14px] font-semibold text-primary">6,200 ج.م</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">المعروض النشط بالمنصات:</span>
+<span class="font-label-numeric text-[14px] font-semibold text-primary">142 وحدة</span>
+</div>
+<div class="flex items-center justify-between py-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">تصنيف السيولة وسرعة التنفيذ:</span>
+<span class="font-label-badge text-label-badge font-bold px-2 py-0.5 rounded-full bg-surface-container-highest text-primary">عالي (44 يوماً)</span>
+</div>
+</div>
+<div class="pt-2 border-t border-surface-container flex items-center justify-between">
+<span class="font-body-sm text-[12px] text-outline">حجم الصفقات: 168 عقداً</span>
+<button class="font-body-sm text-body-sm font-semibold text-secondary hover:text-primary flex items-center gap-1 transition-colors">
+<span>تقرير الحوض</span>
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+</button>
+</div>
+</div>
+<!-- Zone 3: Hai El-Kawthar -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between gap-space-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 left-0 h-1.5 bg-tertiary-container"></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-[17px] font-bold text-primary">حي الكوثر (الامتداد)</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-badge text-label-badge font-bold">الأعلى وفرة بالعرض</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">المنطقة الصناعية والتوسعات السكنية الاقتصادية</span>
+</div>
+<div class="space-y-2.5 my-2">
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">متوسط سعر المتر المربع:</span>
+<span class="font-label-numeric text-[16px] font-bold text-primary">11,200 ج.م</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">معدل النمو السنوي (YoY):</span>
+<span class="font-label-numeric text-[14px] font-bold text-secondary">+6.2%</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">معدل التغير الشهري (MoM):</span>
+<span class="font-label-numeric text-[14px] font-bold text-primary">+0.2%</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">متوسط الإيجار الشهري (شقة 140م²):</span>
+<span class="font-label-numeric text-[14px] font-semibold text-primary">4,100 ج.م</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">المعروض النشط بالمنصات:</span>
+<span class="font-label-numeric text-[14px] font-semibold text-primary">210 وحدات</span>
+</div>
+<div class="flex items-center justify-between py-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">تصنيف السيولة وسرعة التنفيذ:</span>
+<span class="font-label-badge text-label-badge font-bold px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">متوسط (62 يوماً)</span>
+</div>
+</div>
+<div class="pt-2 border-t border-surface-container flex items-center justify-between">
+<span class="font-body-sm text-[12px] text-outline">حجم الصفقات: 62 عقداً</span>
+<button class="font-body-sm text-body-sm font-semibold text-secondary hover:text-primary flex items-center gap-1 transition-colors">
+<span>تقرير الحوض</span>
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Zone Ranking & Transaction Volume Breakdown Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">format_list_numbered_rtl</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">ترتيب النطاقات الجغرافية ومحركات السيولة لسوهاج</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">جدول المعاملات المنفذة، نسبة توازن العرض والطلب، والاتجاه الزمني</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px]">filter_list</span>
+<input class="h-9 pr-8 pl-3 bg-surface-container-low rounded-lg font-body-sm text-[12px] text-on-surface placeholder:text-outline border-0 focus:outline-none" placeholder="تصفية النطاقات..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-body-sm text-[12px] font-semibold border-b border-surface-container">
+<th class="py-3 px-4 rounded-r-lg">الترتيب والنطاق الجغرافي</th>
+<th class="py-3 px-3">التصنيف الإداري</th>
+<th class="py-3 px-3">متوسط السعر / م²</th>
+<th class="py-3 px-3">التغير السنوي (YoY)</th>
+<th class="py-3 px-3">مسار الاتجاه (12 شهر)</th>
+<th class="py-3 px-4">توازن الطلب مقابل المعروض</th>
+<th class="py-3 px-3">الصفقات المبرمة</th>
+<th class="py-3 px-3">حجم القيمة الرأسمالية</th>
+<th class="py-3 px-4 rounded-l-lg text-left">الإجراء</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary font-label-numeric text-[12px] flex items-center justify-center font-bold">1</span>
+<div class="flex flex-col">
+<span class="font-semibold text-primary">مدينة ناصر – كورنيش النيل</span>
+<span class="font-body-sm text-[11px] text-outline">حوض رقم 4 - الجزيرة الشرقية</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-badge text-label-badge font-medium">سوبر فاخر</span>
+</td>
+<td class="py-3.5 px-3 font-label-numeric font-bold text-primary">18,500 ج.م</td>
+<td class="py-3.5 px-3">
+<span class="font-label-numeric text-secondary font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                  +12.3%
+                </span>
+</td>
+<td class="py-3.5 px-3">
+<!-- Sparkline SVG -->
+<svg class="w-24 h-6" viewbox="0 0 100 24">
+<path d="M 0,20 L 20,17 L 40,15 L 60,11 L 80,8 L 100,2" fill="none" stroke="#006a6a" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</td>
+<td class="py-3.5 px-4 min-w-[160px]">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-badge text-[10px]">
+<span class="text-primary font-semibold">طلب مرتفع</span>
+<span class="text-outline">معروض شحيح</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-secondary" style="width: 78%;"></div>
+<div class="h-full bg-outline-variant" style="width: 22%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-label-numeric font-semibold text-primary">114 صفقة</td>
+<td class="py-3.5 px-3 font-label-numeric text-primary">192.4M ج.م</td>
+<td class="py-3.5 px-4 text-left">
+<button class="px-2.5 py-1 rounded bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-body-sm text-[12px] font-semibold transition-all">
+                  فحص الحوض
+                </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-primary/80 text-on-primary font-label-numeric text-[12px] flex items-center justify-center font-bold">2</span>
+<div class="flex flex-col">
+<span class="font-semibold text-primary">مركز ومدينة طهطا</span>
+<span class="font-body-sm text-[11px] text-outline">امتداد المحطة والشارع الجديد</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-badge text-label-badge font-medium">تجاري / مركزي</span>
+</td>
+<td class="py-3.5 px-3 font-label-numeric font-bold text-primary">14,900 ج.م</td>
+<td class="py-3.5 px-3">
+<span class="font-label-numeric text-secondary font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                  +13.7%
+                </span>
+</td>
+<td class="py-3.5 px-3">
+<svg class="w-24 h-6" viewbox="0 0 100 24">
+<path d="M 0,22 L 20,20 L 40,16 L 60,14 L 80,7 L 100,3" fill="none" stroke="#006a6a" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</td>
+<td class="py-3.5 px-4 min-w-[160px]">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-badge text-[10px]">
+<span class="text-primary font-semibold">طلب قوي</span>
+<span class="text-outline">معروض متوسط</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-secondary" style="width: 68%;"></div>
+<div class="h-full bg-outline-variant" style="width: 32%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-label-numeric font-semibold text-primary">92 صفقة</td>
+<td class="py-3.5 px-3 font-label-numeric text-primary">134.1M ج.م</td>
+<td class="py-3.5 px-4 text-left">
+<button class="px-2.5 py-1 rounded bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-body-sm text-[12px] font-semibold transition-all">
+                  فحص الحوض
+                </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-surface-container-highest text-primary font-label-numeric text-[12px] flex items-center justify-center font-bold">3</span>
+<div class="flex flex-col">
+<span class="font-semibold text-primary">حي شرق سوهاج – 15 مايو</span>
+<span class="font-body-sm text-[11px] text-outline">حوض الزهور وشارع أسيوط - سوهاج</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-badge text-label-badge font-medium">سكني استراتيجي</span>
+</td>
+<td class="py-3.5 px-3 font-label-numeric font-bold text-primary">13,850 ج.م</td>
+<td class="py-3.5 px-3">
+<span class="font-label-numeric text-secondary font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                  +8.4%
+                </span>
+</td>
+<td class="py-3.5 px-3">
+<svg class="w-24 h-6" viewbox="0 0 100 24">
+<path d="M 0,18 L 25,16 L 50,14 L 75,10 L 100,6" fill="none" stroke="#cea72c" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</td>
+<td class="py-3.5 px-4 min-w-[160px]">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-badge text-[10px]">
+<span class="text-primary font-semibold">متوازن</span>
+<span class="text-outline">معروض متاح</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-primary-container" style="width: 54%;"></div>
+<div class="h-full bg-outline-variant" style="width: 46%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-label-numeric font-semibold text-primary">168 صفقة</td>
+<td class="py-3.5 px-3 font-label-numeric text-primary">188.6M ج.م</td>
+<td class="py-3.5 px-4 text-left">
+<button class="px-2.5 py-1 rounded bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-body-sm text-[12px] font-semibold transition-all">
+                  فحص الحوض
+                </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-surface-container-highest text-primary font-label-numeric text-[12px] flex items-center justify-center font-bold">4</span>
+<div class="flex flex-col">
+<span class="font-semibold text-primary">أخميم الجديدة والامتداد القديم</span>
+<span class="font-body-sm text-[11px] text-outline">طريق سوهاج - البحر الأحمر</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-badge text-label-badge font-medium">عمراني صاعد</span>
+</td>
+<td class="py-3.5 px-3 font-label-numeric font-bold text-primary">12,100 ج.م</td>
+<td class="py-3.5 px-3">
+<span class="font-label-numeric text-secondary font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                  +9.1%
+                </span>
+</td>
+<td class="py-3.5 px-3">
+<svg class="w-24 h-6" viewbox="0 0 100 24">
+<path d="M 0,21 L 25,18 L 50,15 L 75,12 L 100,7" fill="none" stroke="#006a6a" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</td>
+<td class="py-3.5 px-4 min-w-[160px]">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-badge text-[10px]">
+<span class="text-primary font-semibold">نمو متصاعد</span>
+<span class="text-outline">معروض واعد</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-secondary" style="width: 58%;"></div>
+<div class="h-full bg-outline-variant" style="width: 42%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-label-numeric font-semibold text-primary">54 صفقة</td>
+<td class="py-3.5 px-3 font-label-numeric text-primary">58.2M ج.م</td>
+<td class="py-3.5 px-4 text-left">
+<button class="px-2.5 py-1 rounded bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-body-sm text-[12px] font-semibold transition-all">
+                  فحص الحوض
+                </button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-surface-container-highest text-primary font-label-numeric text-[12px] flex items-center justify-center font-bold">5</span>
+<div class="flex flex-col">
+<span class="font-semibold text-primary">حي الكوثر والمنطقة الصناعية</span>
+<span class="font-body-sm text-[11px] text-outline">القطاع الثاني ومستودعات التوزيع</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-badge text-label-badge font-medium">صناعي / سكني</span>
+</td>
+<td class="py-3.5 px-3 font-label-numeric font-bold text-primary">11,200 ج.م</td>
+<td class="py-3.5 px-3">
+<span class="font-label-numeric text-secondary font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                  +6.2%
+                </span>
+</td>
+<td class="py-3.5 px-3">
+<svg class="w-24 h-6" viewbox="0 0 100 24">
+<path d="M 0,19 L 25,18 L 50,17 L 75,14 L 100,12" fill="none" stroke="#72777e" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</td>
+<td class="py-3.5 px-4 min-w-[160px]">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-badge text-[10px]">
+<span class="text-outline">معروض كبير</span>
+<span class="text-primary font-semibold">طلب متخصص</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-outline" style="width: 40%;"></div>
+<div class="h-full bg-outline-variant" style="width: 60%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-label-numeric font-semibold text-primary">62 صفقة</td>
+<td class="py-3.5 px-3 font-label-numeric text-primary">67.5M ج.م</td>
+<td class="py-3.5 px-4 text-left">
+<button class="px-2.5 py-1 rounded bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-body-sm text-[12px] font-semibold transition-all">
+                  فحص الحوض
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Metadata -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs text-on-surface-variant font-body-sm text-[12px]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">info</span>
+<span>عرض 5 من أصل 12 نطاقاً جغرافياً معتمداً بمحافظة سوهاج</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded bg-surface-container-low hover:bg-surface-container text-primary font-semibold">السابق</button>
+<span class="font-label-numeric text-[13px] px-2 font-bold text-primary">صفحة 1 من 3</span>
+<button class="px-3 py-1 rounded bg-surface-container-low hover:bg-surface-container text-primary font-semibold">التالي</button>
+</div>
+</div>
+</div>
+<!-- Regulatory Disclaimers & Methodology Note Footer -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-sm max-w-4xl">
+<span class="material-symbols-outlined text-outline text-[22px] mt-0.5">policy</span>
+<div class="flex flex-col gap-1">
+<span class="font-headline-sm text-[14px] font-bold text-primary">إقرار تنظيمي ومنهجية الحساب الرسمية:</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant leading-relaxed">
+            البيانات والمؤشرات والمنحنيات المعروضة مستخرجة ومعدلة آلياً بواسطة خوارزميات «عقاري Intelligence» المستندة إلى الصفقات المسجلة فعلياً والمعاينات الميدانية. يُعد هذا التحليل استرشادياً لدعم دراسات الجدوى وقرارات اللجان التقييمية، ولا يُلغي المعاينة الميدانية الفردية المقررة بالدليل الوطني المصري للتقييم العقاري ومعايير الهيئة العامة للرقابة المالية (قرار 191 لسنة 2026).
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-label-badge text-label-badge text-outline border-l border-surface-container pl-3">الإصدار التحليلي: v4.8.2</span>
+<button class="px-4 py-2 rounded-lg bg-surface-container-lowest text-primary hover:bg-surface-container font-body-sm font-semibold shadow-xs flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[17px]">print</span>
+<span>طباعة مستخرج رسمي</span>
+</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
